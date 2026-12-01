@@ -3,6 +3,22 @@
 All notable changes to EasyVault are documented here.
 The format is loosely based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [0.1.12] — 2026-12-01
+
+### Security
+- **x25519-dalek 2 → 3, curve25519-dalek 4.1.3 → 5.1.0** (RUSTSEC-2026-0620).
+  The bug is in the AVX-512 backend, which 4.1.3 uses only in nightly builds,
+  and X25519 is unaffected, so EasyVault was not exposed. Key-exchange output
+  is identical: existing vaults open unchanged, with no migration. A new test
+  pins the output to RFC 7748 vectors.
+- **url 2.5.8 → 2.5.9** (RUSTSEC-2026-0592). `url` is only used by sqlx, and
+  the affected `Url::origin()` is never called.
+
+### Changed
+- New X25519 private keys are generated with EasyVault's own `random_key()`
+  (same OS random source), since x25519-dalek 3 no longer works with
+  `rand` 0.8.
+
 ## [0.1.11] — 2026-11-18
 
 ### Security
@@ -434,6 +450,7 @@ HMAC audit log, vault-key rotation, TLS, and a fully browser-based bootstrap.
   secret read/write → API-token REST access → IP ACL → audit + tamper detection
   → key rotation, over both HTTP and TLS.
 
+[0.1.12]: https://github.com/easysysio/EasyVault/releases/tag/v0.1.12
 [0.1.11]: https://github.com/easysysio/EasyVault/releases/tag/v0.1.11
 [0.1.10]: https://github.com/easysysio/EasyVault/releases/tag/v0.1.10
 [0.1.9]: https://github.com/easysysio/EasyVault/releases/tag/v0.1.9
