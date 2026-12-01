@@ -28,7 +28,7 @@ toml = "0.8"
 # Crypto
 argon2 = "0.5"
 aes-gcm = "0.10"
-x25519-dalek = { version = "2", features = ["static_secrets"] }
+x25519-dalek = { version = "3", features = ["static_secrets"] }
 sha2 = "0.10"
 rand = "0.8"
 zeroize = { version = "1.7", features = ["derive"] }
