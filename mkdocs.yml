@@ -14,7 +14,8 @@ site_url: https://easyvault.easysys.io/
 site_description: A self-hosted, HashiCorp Vault–compatible secrets manager with envelope encryption at its core.
 repo_url: https://github.com/easysysio/EasyVault
 repo_name: easysysio/EasyVault
-copyright: MIT licensed · part of the EasySYS suite
+copyright: >
+  MIT licensed · part of the EasySYS suite · Contact <a href="mailto:support@easysys.io">support@easysys.io</a>
 
 nav:
   - Home: index.md
@@ -106,5 +107,5 @@ extra:
 extra_css:
   # Bump ?v= whenever a stylesheet changes so browsers fetch the new file
   # instead of serving a cached copy.
-  - stylesheets/easysys.css?v=1
+  - stylesheets/easysys.css?v=2
   - stylesheets/easyvault.css?v=1
