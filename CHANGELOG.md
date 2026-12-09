@@ -3,6 +3,21 @@
 All notable changes to EasyVault are documented here.
 The format is loosely based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [0.1.13] — 2026-12-09
+
+### Security
+- **serde_json 1.0.154 → 1.0.157** (RUSTSEC-2026-0650). EasyVault 0.1.12 and
+  earlier were affected: a crafted JSON body of about 60 KB sent to
+  `POST /v1/secret/data/...` could overflow the stack and stop the server,
+  and no token was needed because the body is parsed before the token check.
+  Upgrade is recommended. The two other serde_json advisories released with
+  it (RUSTSEC-2026-0649, RUSTSEC-2026-0659) did not apply to EasyVault.
+- Moved off yanked crates: serde, serde_core and serde_derive 1.0.230,
+  pin-project-lite 0.2.19.
+
+### Docs
+- The website has a Contact us section (support@easysys.io).
+
 ## [0.1.12] — 2026-12-01
 
 ### Security
@@ -450,6 +465,7 @@ HMAC audit log, vault-key rotation, TLS, and a fully browser-based bootstrap.
   secret read/write → API-token REST access → IP ACL → audit + tamper detection
   → key rotation, over both HTTP and TLS.
 
+[0.1.13]: https://github.com/easysysio/EasyVault/releases/tag/v0.1.13
 [0.1.12]: https://github.com/easysysio/EasyVault/releases/tag/v0.1.12
 [0.1.11]: https://github.com/easysysio/EasyVault/releases/tag/v0.1.11
 [0.1.10]: https://github.com/easysysio/EasyVault/releases/tag/v0.1.10
