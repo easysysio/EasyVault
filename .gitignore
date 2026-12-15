@@ -47,3 +47,5 @@ RELEASE_NOTES.md
 
 # macOS Finder metadata
 .DS_Store
+# Material privacy plugin downloads
+.cache/
