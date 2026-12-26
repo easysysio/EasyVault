@@ -41,8 +41,14 @@ jobs:
       - name: Setup Environment
         run: |
           sudo apt-get update && sudo apt-get install -y gettext-base
-          go install github.com/goreleaser/nfpm/v2/cmd/nfpm@v2.48.0
-          echo "$(go env GOPATH)/bin" >> $GITHUB_PATH
+          # nfpm (builds the deb + rpm): fixed version, HTTPS only, known hash.
+          curl --proto '=https' --proto-redir '=https' --tlsv1.2 -fsSL \
+            -o "$RUNNER_TEMP/nfpm.tar.gz" \
+            https://github.com/goreleaser/nfpm/releases/download/v2.48.0/nfpm_2.48.0_Linux_x86_64.tar.gz
+          echo "6d7f9a28b2f397934403950fcbba83f598b08d02edbe79a0815b3b4897341750  $RUNNER_TEMP/nfpm.tar.gz" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/nfpm"
+          tar -xzf "$RUNNER_TEMP/nfpm.tar.gz" -C "$RUNNER_TEMP/nfpm" nfpm
+          echo "$RUNNER_TEMP/nfpm" >> "$GITHUB_PATH"
           cargo install --locked cargo-zigbuild --version 0.24.1
           rustup target add ${{ matrix.target }}
 
